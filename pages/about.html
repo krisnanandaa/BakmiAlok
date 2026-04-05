@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Kami – Bakmi Ayam Alok | Sejak 1978</title>
+<meta name="description" content="Kisah Bakmi Ayam Alok — dari warung kecil penuh cinta di 1978 hingga menjadi jaringan bakmi ayam terpercaya dengan 13 cabang di Jakarta dan Tangerang.">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .about-hero {
+    background: linear-gradient(160deg, var(--brown) 0%, #5A3820 60%, var(--orange-dark) 100%);
+    padding: 140px 40px 80px; position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    max-width: 100%;
+  }
+  .about-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(224,106,27,0.2) 0%, transparent 60%);
+  }
+  .about-hero-text { position: relative; z-index: 1; }
+  .about-hero-text h1 { color: white; margin-bottom: 16px; }
+  .about-hero-text p { color: rgba(255,255,255,0.68); font-size: 17px; line-height: 1.75; }
+  .about-hero-visual {
+    position: relative; z-index: 1; display: flex; justify-content: center; align-items: center;
+  }
+  .year-circle {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 2px solid rgba(224,106,27,0.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .year-num { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 700; color: var(--orange); line-height: 1; }
+  .year-label { color: rgba(255,255,255,0.6); font-size: 14px; margin-top: 8px; letter-spacing: 2px; text-transform: uppercase; }
+
+  .story-section { padding: 80px 40px; background: var(--cream); }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: 1140px; margin: 0 auto; }
+  .story-text h2 { margin-bottom: 20px; }
+  .story-text p { margin-bottom: 16px; }
+  .story-blockquote {
+    background: var(--orange-pale); border-left: 4px solid var(--orange);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 24px 28px; margin: 28px 0;
+  }
+  .story-blockquote p { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--brown); margin: 0; line-height: 1.6; }
+  .story-blockquote cite { display: block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--orange); font-style: normal; }
+  .story-img {
+    background: linear-gradient(145deg, var(--orange-dark), var(--brown));
+    border-radius: var(--radius-xl); height: 480px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .story-img-emoji { font-size: 100px; }
+  .story-img-label { color: rgba(255,255,255,0.7); font-size: 15px; margin-top: 12px; }
+
+  .timeline-section { padding: 80px 40px; background: white; }
+  .timeline { max-width: 680px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { display: flex; gap: 28px; position: relative; padding-bottom: 40px; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot { width: 56px; height: 56px; border-radius: 50%; background: var(--orange); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 1; box-shadow: 0 0 0 6px var(--orange-light); }
+  .timeline-content { padding-top: 10px; }
+  .timeline-year { font-size: 12px; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+  .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--brown); margin-bottom: 6px; }
+  .timeline-desc { font-size: 14px; color: var(--text-soft); line-height: 1.7; }
+
+  .values-full { padding: 80px 40px; background: var(--cream); }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; max-width: 1140px; margin-left: auto; margin-right: auto; }
+  .value-card-full {
+    background: white; border-radius: var(--radius-md); padding: 36px 28px; text-align: center;
+    border: 1px solid var(--border); transition: all 0.25s;
+  }
+  .value-card-full:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--orange); }
+  .value-icon-lg { font-size: 48px; display: block; margin-bottom: 18px; }
+  .value-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--brown); margin-bottom: 10px; }
+  .value-desc { font-size: 14px; color: var(--text-soft); line-height: 1.7; }
+
+  @media (max-width: 900px) {
+    .about-hero { grid-template-columns: 1fr; padding: 120px 24px 60px; gap: 40px; }
+    .about-hero-visual { display: none; }
+    .story-grid { grid-template-columns: 1fr; }
+    .story-img { display: none; }
+    .values-grid { grid-template-columns: 1fr; }
+    .story-section, .timeline-section, .values-full { padding: 56px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="nav-logo">
+    <img src="data:image/jpeg;base64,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" alt="Bakmi Ayam Alok Logo">
+    <div class="nav-logo-text">Bakmi Ayam Alok<span>Serving Family's Recipe Noodles</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Beranda</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html" class="active">Tentang Kami</a></li>
+    <li><a href="promo.html">Promo</a></li>
+    <li><a href="contact.html">Lokasi</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://wa.me/6281234567890" target="_blank" class="btn-nav-wa">💬 Pesan via WA</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="../index.html">🏠 Beranda</a>
+  <a href="menu.html">🍜 Menu</a>
+  <a href="about.html">❤️ Tentang Kami</a>
+  <a href="promo.html">🎉 Promo</a>
+  <a href="contact.html">📍 Lokasi</a>
+  <a href="https://wa.me/6281234567890" target="_blank" style="color:#25D366;font-weight:700;">💬 Order WhatsApp</a>
+</div>
+
+<!-- ABOUT HERO -->
+<div class="about-hero">
+  <div class="about-hero-text">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(224,106,27,0.2);color:var(--orange);padding:5px 16px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;">❤️ Kisah Kami</div>
+    <h1>Dari Satu Warung Kecil,<br>Menjadi Kebanggaan Keluarga</h1>
+    <p>Bakmi Ayam Alok bukan sekadar bisnis kuliner. Ini adalah kisah cinta terhadap masakan, dedikasi terhadap kualitas, dan komitmen untuk selalu hadir di meja makan keluarga Indonesia.</p>
+  </div>
+  <div class="about-hero-visual">
+    <div class="year-circle">
+      <div class="year-num">1978</div>
+      <div class="year-label">Tahun Berdiri</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-grid">
+    <div class="story-img" data-aos>
+      <span class="story-img-emoji">👨‍🍳</span>
+      <span class="story-img-label">Pak Alok — Pendiri</span>
+    </div>
+    <div class="story-text" data-aos data-delay="100">
+      <div class="section-eyebrow">📖 Cerita Awal</div>
+      <h2>Resep yang Tidak Pernah Berubah</h2>
+      <p>Semuanya dimulai di tahun 1978, ketika seorang pria sederhana penuh cinta memasak membuka warung bakmi kecil di Jakarta. Berbekal resep kaldu dan bumbu ayam warisan keluarga, ia mulai melayani tetangga satu per satu dengan sepenuh hati.</p>
+      <div class="story-blockquote">
+        <p>"Masak itu bukan soal cepat atau mahal. Masak itu soal rasa yang bikin orang mau balik lagi. Dan rasa itu datang dari hati."</p>
+        <cite>— Pendiri Bakmi Ayam Alok, 1978</cite>
+      </div>
+      <p>Resep tersebut tidak pernah diubah. Tidak ada jalan pintas, tidak ada pengawet, tidak ada kompromi dengan kualitas. Itulah mengapa, lebih dari 46 tahun kemudian, pelanggan yang pertama kali makan di sini kini membawa cucu mereka untuk menikmati semangkuk bakmi yang sama.</p>
+      <p>Kini dengan 13 cabang tersebar di Jakarta dan Tangerang, Bakmi Ayam Alok terus melanjutkan misi yang sama: <strong>menghadirkan hangatnya masakan keluarga ke setiap meja makan.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="container text-center">
+    <div class="section-eyebrow">📅 Perjalanan Kami</div>
+    <h2 class="section-title">46 Tahun Melayani dengan Hati</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item" data-aos>
+      <div class="timeline-dot">🍜</div>
+      <div class="timeline-content">
+        <div class="timeline-year">1978</div>
+        <div class="timeline-title">Lahirnya Bakmi Ayam Alok</div>
+        <div class="timeline-desc">Warung pertama dibuka dengan modal sederhana, resep keluarga yang kaya, dan semangat yang membara. Pelanggan pertama — tetangga yang langsung ketagihan.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-aos data-delay="100">
+      <div class="timeline-dot">📈</div>
+      <div class="timeline-content">
+        <div class="timeline-year">1990-an</div>
+        <div class="timeline-title">Berkembang, Mulut ke Mulut</div>
+        <div class="timeline-desc">Reputasi bakmi ayam Alok mulai menyebar dari mulut ke mulut. Antrean panjang jadi pemandangan biasa setiap hari. Kepercayaan dibangun satu mangkuk demi satu mangkuk.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-aos data-delay="200">
+      <div class="timeline-dot">🏪</div>
+      <div class="timeline-content">
+        <div class="timeline-year">2000-an</div>
+        <div class="timeline-title">Ekspansi Cabang Pertama</div>
+        <div class="timeline-desc">Merespons permintaan yang terus tumbuh, cabang-cabang baru mulai dibuka di berbagai wilayah Jakarta. Standar resep dijaga ketat agar setiap mangkuk tetap terasa sama.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-aos data-delay="300">
+      <div class="timeline-dot">📱</div>
+      <div class="timeline-content">
+        <div class="timeline-year">2018–Kini</div>
+        <div class="timeline-title">Era Digital & 13 Cabang</div>
+        <div class="timeline-desc">Bakmi Ayam Alok hadir di GoFood, GrabFood, dan ShopeeFood. Kini dengan 13 cabang aktif, kami bisa menjangkau lebih banyak keluarga Indonesia tanpa meninggalkan akar tradisi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-full">
+  <div class="container text-center">
+    <div class="section-eyebrow">🌟 Nilai-Nilai Kami</div>
+    <h2 class="section-title">Tiga Pilar yang Menjadi<br>Fondasi Kami</h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card-full" data-aos>
+      <span class="value-icon-lg">🌿</span>
+      <div class="value-name">Kesegaran</div>
+      <div class="value-desc">Bahan segar dipilih setiap hari. Ayam, sayuran, dan mie tidak pernah menggunakan stok kemarin. Freshness bukan pilihan — ini standar minimum kami.</div>
+    </div>
+    <div class="value-card-full" data-aos data-delay="100">
+      <span class="value-icon-lg">⚖️</span>
+      <div class="value-name">Konsistensi</div>
+      <div class="value-desc">Rasa yang sama dari mangkuk pertama hingga mangkuk jutuan. Dari cabang pertama hingga cabang ke-13. Inilah yang membuat pelanggan bisa percaya kami setiap saat.</div>
+    </div>
+    <div class="value-card-full" data-aos data-delay="200">
+      <span class="value-icon-lg">❤️</span>
+      <div class="value-name">Ketulusan</div>
+      <div class="value-desc">Setiap mangkuk dibuat dengan hati yang sama seperti hari pertama. Bukan sekadar bisnis — ini adalah panggilan hati untuk menghadirkan kebahagiaan lewat makanan.</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:48px;">
+    <a href="menu.html" class="btn btn-primary btn-lg">🍜 Coba Bakmi Kami Sekarang</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="data:image/jpeg;base64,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" alt="Bakmi Ayam Alok">
+      <div class="footer-tagline">Serving Family's Recipe Noodles sejak 1978.</div>
+      <div class="footer-since">Est. 1978 · Jakarta, Indonesia</div>
+      <div class="footer-socials">
+        <a href="#" class="social-link">📸</a><a href="#" class="social-link">🎵</a>
+        <a href="#" class="social-link">👥</a><a href="https://wa.me/6281234567890" class="social-link">💬</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Navigasi</h4><ul>
+      <li><a href="../index.html">Beranda</a></li><li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Tentang Kami</a></li><li><a href="promo.html">Promo</a></li>
+      <li><a href="contact.html">Lokasi</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Order</h4><ul>
+      <li><a href="#">🟢 GoFood</a></li><li><a href="#">🟩 GrabFood</a></li>
+      <li><a href="#">🟠 ShopeeFood</a></li><li><a href="https://wa.me/6281234567890">💬 WhatsApp</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Cabang</h4>
+      <div class="footer-locations">
+        <span class="loc-chip">Greenville</span><span class="loc-chip">Kelapa Gading</span>
+        <span class="loc-chip">MOI</span><span class="loc-chip">AEON BSD</span><span class="loc-chip">+9 lainnya</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Bakmi Ayam Alok. All rights reserved.</div>
+    <div class="footer-copy">✅ Halal · 🌿 Segar · ⏱️ Cepat</div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://wa.me/6281234567890" target="_blank" class="sticky-btn sticky-btn-wa">💬 WA Order</a>
+  <a href="menu.html" class="sticky-btn sticky-btn-order">🍜 Lihat Menu</a>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

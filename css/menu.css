@@ -1,0 +1,116 @@
+/* ============================================================
+   BAKMI AYAM ALOK — Menu Page Styles (menu.css)
+   ============================================================ */
+
+/* ─── FILTER TABS ─── */
+.menu-filter-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 40px;
+  position: sticky; top: 72px; z-index: 90;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.filter-tab {
+  padding: 9px 22px; border-radius: 50px;
+  font-size: 14px; font-weight: 600;
+  border: 2px solid var(--border); background: transparent;
+  color: var(--brown-mid); cursor: pointer; transition: all 0.2s;
+}
+.filter-tab:hover { border-color: var(--orange); color: var(--orange); }
+.filter-tab.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+/* ─── MENU SECTIONS ─── */
+.menu-page { background: var(--cream); padding: 0 0 80px; }
+.menu-section { padding: 56px 40px 0; }
+.menu-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 700; color: var(--brown);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 12px;
+}
+.menu-section-sub { font-size: 14px; color: var(--text-soft); margin-bottom: 32px; }
+
+/* ─── PRICE TABLE ─── */
+.price-table-wrapper { overflow-x: auto; margin-bottom: 8px; }
+.price-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--white); border-radius: var(--radius-md);
+  overflow: hidden; border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.price-table thead tr { background: var(--brown); }
+.price-table thead th {
+  padding: 14px 20px; text-align: left;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+}
+.price-table thead th:first-child { color: white; }
+.price-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+.price-table tbody tr:last-child { border-bottom: none; }
+.price-table tbody tr:hover { background: var(--orange-pale); }
+.price-table tbody td { padding: 16px 20px; font-size: 15px; }
+.price-table .row-label { font-weight: 700; color: var(--brown); }
+.price-table .price-cell { font-weight: 700; color: var(--orange); font-size: 16px; }
+.price-table .highlight-row td { background: rgba(224,106,27,0.04); }
+.portion-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--text-soft);
+}
+.best-tag {
+  display: inline-block; background: var(--orange); color: white;
+  padding: 2px 8px; border-radius: 50px; font-size: 10px; font-weight: 800;
+  text-transform: uppercase; margin-left: 8px; vertical-align: middle;
+}
+
+/* ─── EXTRAS GRID ─── */
+.extras-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.extra-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 20px 22px; display: flex; align-items: center; gap: 14px;
+  transition: all 0.22s;
+}
+.extra-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.extra-icon { font-size: 32px; flex-shrink: 0; }
+.extra-name { font-size: 15px; font-weight: 700; color: var(--brown); margin-bottom: 4px; }
+.extra-price { font-size: 16px; font-weight: 700; color: var(--orange); }
+.extra-note { font-size: 12px; color: var(--text-soft); }
+
+/* ─── DRINKS GRID ─── */
+.drinks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.drink-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.2s;
+}
+.drink-card:hover { border-color: var(--orange); background: var(--orange-pale); }
+.drink-name { font-size: 14px; font-weight: 600; color: var(--brown); margin-bottom: 2px; }
+.drink-price { font-size: 16px; font-weight: 700; color: var(--orange); }
+.drink-icon { font-size: 28px; }
+
+/* ─── CTA BANNER ─── */
+.menu-cta-banner {
+  margin: 56px 40px 0;
+  background: linear-gradient(135deg, var(--brown) 0%, #5A3820 100%);
+  border-radius: var(--radius-xl); padding: 48px 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  position: relative; overflow: hidden;
+}
+.menu-cta-banner::before {
+  content: '';
+  position: absolute; right: -80px; top: -80px;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,106,27,0.2) 0%, transparent 65%);
+}
+.menu-cta-text h3 { color: white; margin-bottom: 8px; }
+.menu-cta-text p { color: rgba(255,255,255,0.6); font-size: 15px; }
+.menu-cta-actions { display: flex; gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .menu-filter-bar { padding: 16px 24px; top: 72px; }
+  .menu-section { padding: 40px 24px 0; }
+  .menu-cta-banner { margin: 40px 24px 0; padding: 32px 28px; flex-direction: column; align-items: flex-start; }
+  .menu-section-title { font-size: 28px; }
+}
+@media (max-width: 600px) {
+  .price-table thead th, .price-table tbody td { padding: 12px 14px; font-size: 13px; }
+}
